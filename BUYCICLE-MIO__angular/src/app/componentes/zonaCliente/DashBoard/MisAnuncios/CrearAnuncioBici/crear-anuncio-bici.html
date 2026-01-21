@@ -1,0 +1,391 @@
+<!-- <div class="container" [formGroup]="form">
+    <div class="row">
+        <!-- columna para configurar el anuncio de venta-->
+        <div class="col-6">
+            <div class="container">
+                <div class="row mb-3">
+                    <div class="col">
+                        <h3>Crea el anuncio de tu bicicleta</h3>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col">
+                        <div class="accordion accordion-flush" id="accordionFlushExample">
+
+                            <!-- 1. Encuentra tu bici -->
+                            <div class="accordion-item mb-2">
+                                <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#1-encuentratubici">
+                                    <span class="me-3 step-circle">1</span> Encuentra tu bici
+                                </button>
+                                </h2>
+
+                                <div id="1-encuentratubici" class="accordion-collapse collapse" data-bs-parent="#accordionFlushExample">
+                                    <div class="accordion-body">
+
+                                        <div class="mb-3">
+                                            <span class="text-muted">¿Qué tipo de bici vendes?</span>
+                                            <select class="form-select">
+                                                @for(tipo of ["Carretera","Triatlon o contrarreloj", "Gravel", "Montaña", "Urbana y paseo"]; track $index)
+                                                {
+                                                    <option [value]="tipo">{{tipo}}</option>
+                                                }
+                                            </select>
+                                        </div>
+
+                                        <div class="form-floating mb-3">
+                                            <input type="text" class="form-control" id="marca" placeholder="Marca" formControlName="marca">
+                                            <label for="marca">Marca</label>
+                                        </div>
+
+                                        <div class="form-floating mb-3">
+                                            <input type="text" class="form-control" id="modelo" placeholder="Modelo" formControlName="modelo">
+                                            <label for="modelo">Modelo</label>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 2. Información básica -->
+                            <div class="accordion-item mb-2">
+                                <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#2-addInformacionBasica">
+                                    <span class="me-3 step-circle">2</span> Añade información básica
+                                </button>
+                                </h2>
+
+                                <div id="2-addInformacionBasica" class="accordion-collapse collapse" data-bs-parent="#accordionFlushExample">
+                                    <div class="accordion-body">
+
+                                        <div class="d-flex flex-row justify-content-between align-items-center">
+                                            <div class="mb-3 me-2" style="flex: 1;">
+                                                <span class="text-muted">Talla del cuadro</span>
+                                                <select class="form-select" formControlName="talla">
+                                                    @for(tipo of tallas; track $index)
+                                                    {
+                                                        <option [value]="tipo">{{tipo}}</option>
+                                                    }
+                                                </select>
+                                            </div>
+
+                                            <div class="mb-3" style="flex: 1;">
+                                                <span class="text-muted">Color</span>
+                                                <select class="form-select">
+                                                    @for(tipo of ["Negro","Blanco","Gris","Rojo","Azul","Verde","Naranja","Morado"]; track $index)
+                                                    {
+                                                        <option [value]="tipo">{{tipo}}</option>
+                                                    }
+                                                </select>
+                                            </div>
+                                        </div>
+
+                                        <div class="form-floating mb-3">
+                                            <input type="text" class="form-control" id="anioModelo" placeholder="Año Modelo">
+                                            <label for="anioModelo">Año Modelo</label>
+                                        </div>
+
+                                        <div class="form-floating mb-3">
+                                            <input type="date" class="form-control" id="fechaCompra" placeholder="Fecha de compra">
+                                            <label for="fechaCompra">Fecha de compra</label>
+                                        </div>
+
+                                        <div class="form-floating mb-3">
+                                            <input type="text" class="form-control" id="materialCuadro" placeholder="Material">
+                                            <label for="materialCuadro">Material del cuadro</label>
+                                        </div>
+
+                                        <div class="d-flex flex-row justify-content-between align-items-center">
+                                            <div class="mb-3 me-2" style="flex: 1;">
+                                                <span class="text-muted">Tipo de cambio</span>
+                                                <select class="form-select">
+                                                    @for(tipo of ["Electronico","Manual"]; track $index)
+                                                    {
+                                                        <option [value]="tipo">{{tipo}}</option>
+                                                    }
+                                                </select>
+                                            </div>
+
+                                            <div class="form-group mb-3">
+                                                <label for="grupoCambio">Grupo o cambio</label>
+                                                <input type="text" class="form-control" id="grupoCambio" placeholder="ej: shimano durace di2">
+                                            </div>
+                                        </div>
+
+                                        <div class="d-flex flex-row justify-content-between align-items-center">
+                                            <div class="mb-3 me-2" style="flex: 1;">
+                                                <span class="text-muted">Tipo de freno</span>
+                                                <select class="form-select">
+                                                    @for(tipo of ["Disco","Zapata", "tambor"]; track $index)
+                                                    {
+                                                        <option [value]="tipo">{{tipo}}</option>
+                                                    }
+                                                </select>
+                                            </div>
+
+                                            <div class="form-group mb-3">
+                                                <label for="modeloFrenos">Modelo frenos</label>
+                                                <input type="text" class="form-control" id="modeloFrenos" placeholder="ej: shimano ultegra">
+                                            </div>
+                                        </div>
+
+                                        <div class="d-flex flex-row justify-content-between align-items-center">
+                                            <div class="mb-3 me-2" style="flex: 1;">
+                                                <span class="text-muted">Tipo de ruedas</span>
+                                                <select class="form-select">
+                                                    @for(tipo of ["Carbono","Aluminio", "Acero"]; track $index)
+                                                    {
+                                                        <option [value]="tipo">{{tipo}}</option>
+                                                    }
+                                                </select>
+                                            </div>
+
+                                            <div class="form-group mb-3">
+                                                <label for="modeloRuedas">Modelo ruedas</label>
+                                                <input type="text" class="form-control" id="modeloRuedas" placeholder="ej: mavic cosmic pro carbon">
+                                            </div>
+                                        </div>
+
+                                        <div class="form-floating mb-3">
+                                            <input type="text" class="form-control" id="precioOriginal" placeholder="precio original">
+                                            <label for="precioOriginal">Precio original (opcional)</label>
+                                        </div>
+
+                                        <div class="form-check mb-3">
+                                            <input class="form-check-input" type="checkbox" id="tieneFactura">
+                                            <label class="form-check-label" for="tieneFactura">
+                                                ¿Tienes la factura de compra?
+                                            </label>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 3. Condición -->
+                            <div class="accordion-item mb-2">
+                                <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#3-condicion">
+                                    <span class="me-3 step-circle">3</span> Especifica la condición
+                                </button>
+                                </h2>
+
+                                <div id="3-condicion" class="accordion-collapse collapse" data-bs-parent="#accordionFlushExample">
+                                    <div class="accordion-body">
+
+                                        <div class="mb-3 rounded-3 p-3" style="background-color: #f8f9fa;">
+                                            <strong><i class="fa-solid fa-circle-info" style="color: blue;"></i> Sé preciso sobre el estado de tu bici.</strong>
+                                            <p class="text-muted">Se preciso para que los compradores sepan qué esperar; esto evita cancelaciones y te ahorra costes de devolución.</p>
+                                        </div>
+
+                                        <div class="d-flex flex-row justify-content-between align-items-center">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="radio" name="condicion" id="nuevo">
+                                                <label class="form-check-label" for="nuevo">
+                                                    <strong>Nuevo</strong>
+                                                    <p class="text-muted">Sin uso, en su embalaje original.</p>
+                                                </label>
+                                            </div>
+
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="radio" name="condicion" id="muybueno" checked>
+                                                <label class="form-check-label" for="muybueno">
+                                                    <strong>Muy bueno</strong>
+                                                    <p class="text-muted">Imperfecciones menores, excelente estado.</p>
+                                                </label>
+                                            </div>
+                                        </div>
+
+                                        <div class="d-flex flex-row justify-content-between align-items-center">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="radio" name="condicion" id="bueno">
+                                                <label class="form-check-label" for="bueno">
+                                                    <strong>Bueno</strong>
+                                                    <p class="text-muted">Puede necesitar mantenimiento menor.</p>
+                                                </label>
+                                            </div>
+
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="radio" name="condicion" id="aceptable">
+                                                <label class="form-check-label" for="aceptable">
+                                                    <strong>Aceptable</strong>
+                                                    <p class="text-muted">Daños visibles o problemas mecánicos.</p>
+                                                </label>
+                                            </div>
+                                        </div>
+
+                                        <div class="mb-3 mt-2 d-flex flex-column">
+                                            <strong>Proporciona más detalles</strong>
+                                            <span class="text-muted small">
+                                                <i class="fa-regular fa-handshake"></i> ¡Más detalles generan confianza!
+                                            </span>
+                                            <textarea class="form-control mt-2" maxlength="1000" rows="5" formControlName="descripcion"
+                                            placeholder="ej: Pequeño arañazo en el tubo superior..."></textarea>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 4. Fotos -->
+                            <div class="accordion-item mb-2">
+                                <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#4-fotos">
+                                    <span class="me-3 step-circle">4</span> Sube tus fotos
+                                </button>
+                                </h2>
+
+                                <div id="4-fotos" class="accordion-collapse collapse" data-bs-parent="#accordionFlushExample">
+                                    <div class="accordion-body">
+
+                                        <div class="mb-3 d-flex flex-column" dragDropImagenes (archivosDrop)="procesarArchivos($event)">
+                                            <span class="text-muted small">Haz click o arrastra para subir las fotos. Máximo 10, mínimo 3.</span>
+
+                                            <img src="/images/imagenes_anuncio_placeholder.png"
+                                                 class="img-fluid mt-2"
+                                                 style="max-width: 300px; border: 2px dashed #ced4da; border-radius: 10px; padding: 20px; cursor: pointer;"
+                                                 (click)="inputfile.click()">
+
+                                           <input type="file" #inputfile multiple hidden (change)="procesarArchivos($event.target.files!)">
+
+                                        </div>
+
+                                        <div class="d-flex flex-wrap mt-3">
+                                            @for(img of imagenesBase64(); track $index)
+                                            {
+                                                <img [src]="'data:image/jpeg;base64,' + img"
+                                                     class="img-thumbnail me-2 mb-2"
+                                                     style="width: 90px; height: 90px; object-fit: cover;">
+                                            }
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="accordion-item mb-2">
+                                <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#5-pontuprecio">
+                                    <span class="me-3 step-circle">5</span> Pon tu precio
+                                </button>
+                                </h2>
+
+                                <div id="5-pontuprecio" class="accordion-collapse collapse" data-bs-parent="#accordionFlushExample">
+                                    <div class="accordion-body">
+
+                                        <div class="form-group mb-3">
+                                            <label for="precioventa"><strong>Tu precio de venta</strong></label>
+                                            <input type="number" class="form-control" id="precioventa" placeholder="ej: 500.00" formControlName="precio">
+                                        </div>
+
+                                        <div class="d-flex flex-row justify-content-between align-items-center">
+                                            <span class="text-muted">Protección al vendedor</span>
+                                            <span><strong>7.5% precio</strong></span>
+                                        </div>
+
+                                        <div class="mb-3 rounded-3 p-3" style="background-color: #f8f9fa;">
+                                            <strong><i class="fa-solid fa-truck-arrow-right"></i> La protección cubre el envío.</strong>
+                                            <p class="text-muted mt-2"><i class="fa-solid fa-circle-check"></i> Material de embalaje incluido.</p>
+                                            <p class="text-muted"><i class="fa-solid fa-circle-check"></i> Recogida en tu puerta.</p>
+                                        </div>
+
+                                        <div class="d-flex flex-row justify-content-between align-items-center">
+                                            <span><strong>Tu ganancia total</strong></span>
+                                            <span><strong>{{ form.value.precio || 0 }} €</strong></span>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col d-flex flex-row justify-content-between align-items-center">
+                        <button class="btn btn-secondary me-2 w-50" (click)="guardar('Borrador')">Guardar borrador</button>
+                        <button class="btn btn-dark w-50" (click)="guardar('En revisión')">Publicar anuncio</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+      <!-- <div class="col-6">
+    <div class="container">
+
+        <div class="row">
+            <div class="col border rounded-3 p-3">
+
+                <img *ngIf="anuncioPreview().imagenes.length > 0"
+                     [src]="'data:image/jpeg;base64,' + anuncioPreview().imagenes[0]"
+                     class="img-fluid mb-3"
+                     style="max-width: 100%;">
+
+                <div class="d-flex flex-row justify-content-between align-items-center">
+                    <i class="fa-solid fa-angle-left" style="cursor:pointer"></i>
+
+                    @for(img of anuncioPreview().imagenes; track $index)
+                    {
+                        <img [src]="'data:image/jpeg;base64,' + img"
+                             class="img-fluid me-2"
+                             style="max-width: 30%; object-fit: cover;">
+                    }
+
+                    <i class="fa-solid fa-angle-right" style="cursor:pointer"></i>
+                </div>
+
+                <div class="d-flex flex-row justify-content-between align-items-center mb-2">
+                    <span style="font-size: larger; font-weight: bold;">
+                        {{ anuncioPreview().marca }} {{ anuncioPreview().modelo }}
+                    </span>
+
+                    <span style="font-size: larger; font-weight: bold;">
+                        {{ anuncioPreview().precio }} €
+                    </span>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="row border rounded-3 p-3 mt-3">
+            <div class="col-4">
+                <span class="text-muted">Tamaño del cuadro</span>
+                {{ anuncioPreview().talla }}
+            </div>
+
+            <div class="col-4">
+                <span class="text-muted">Material del cuadro</span>
+                {{ anuncioPreview().materialCuadro || '—' }}
+            </div>
+
+            <div class="col-4">
+                <span class="text-muted">Fecha compra</span>
+                {{ anuncioPreview().fechaCompra || '—' }}
+            </div>
+        </div>
+
+        <div class="row border rounded-3 p-3 mt-3">
+            <div class="col-4">
+                <span class="text-muted">Grupo</span>
+                {{ anuncioPreview().grupoCambio || '—' }}
+            </div>
+
+            <div class="col-4">
+                <span class="text-muted">Frenos</span>
+                {{ anuncioPreview().modeloFrenos || '—' }}
+            </div>
+
+            <div class="col-4">
+                <span class="text-muted">Condición</span>
+                {{ anuncioPreview().condicion || '—' }}
+            </div>
+        </div>
+  
+    </div> 
+</div>
+-->
+
+
